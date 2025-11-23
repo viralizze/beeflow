@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Beeflow — Plataforma para agências e criadoras</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="description" content="Centralize criadoras, equipe, chats e vendas na plataforma Beeflow. Hub de gestão para agências e criadoras de plataformas de assinatura.">
+    <!-- Ícone da página simples (opcional) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><circle fill='%237367f9' cx='8' cy='8' r='8'/></svg>">
+    <style>
+      /* Scroll suave e cor de fundo global se Tailwind não aplicar */
+      html { scroll-behavior: smooth; }
+      body { background: #090817; }
+    </style>
+  </head>
+  <body class="bg-neutral-950 text-white font-sans antialiased">
+    <!-- =======================
+      Header / Navbar
+    ======================== -->
+    <header class="fixed w-full z-30 bg-neutral-950/80 backdrop-blur-md border-b border-neutral-800">
+      <nav class="container mx-auto flex items-center justify-between py-4 px-4 md:px-8">
+        <div class="flex items-center space-x-6">
+          <!-- LOGO BEEFLOW CUSTOM SVG -->
+          <span class="mr-2 flex items-center justify-center">
+            <svg width="36" height="36" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g filter="url(#glow)">
+                <path d="M48 20c-7 0-14.5 5.5-16 14-2-7-8-11-15-11v9c7 0 12 4 12 8H19C12 48 8 51 8 55.5S12 63 19 63v-4.5C13.5 58.5 12 56 12 55.5 12 55 14 53 19 53h10c2 0 2 0 2 2v13c-6 0-10 3-10 7s4 7 10 7c0-4 4-7 10-7h2c6 0 10 3 10 7s4 7 10 7c6 0 10-3 10-7s-4-7-10-7V55c0-2 0-2 2-2h10c5 0 7 2 7 2.5 0 .5-1.5 3-7 3.5V63c7 0 11-3 11-7.5S84 48 77 48H73c0-4 5-8 12-8v-9c-7 0-13 4-15 11-1.5-8.5-9-14-16-14ZM36 64a12 12 0 1 1 24 0A12 12 0 0 1 36 64ZM48 32c4 0 8 1.5 8 4s-4 4-8 4-8-1.5-8-4 4-4 8-4Z" fill="#FFD600"/>
+                <rect x="36" y="36" width="24" height="9" rx="4.5" fill="#272727"/>
+              </g>
+              <defs>
+                <filter id="glow" x="0" y="0" width="96" height="96" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                  <feGaussianBlur stdDeviation="7.5" result="glow"/>
+                  <feMerge>
+                    <feMergeNode in="glow"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+            </svg>
+          </span>
+          <!-- FIM LOGO BEEFLOW -->
+          <a href="#top" class="text-2xl font-extrabold tracking-tight text-violet-400">Beeflow</a>
+          <ul class="hidden md:flex space-x-6 text-sm font-medium">
+            <li><a href="#plataforma" class="hover:text-violet-400 duration-150">Plataforma</a></li>
+            <li><a href="#equipes" class="hover:text-violet-400 duration-150">Equipes</a></li>
+            <li><a href="#crm-dados" class="hover:text-violet-400 duration-150">CRM & Dados</a></li>
+            <li><a href="#para-quem-e" class="hover:text-violet-400 duration-150">Para quem é</a></li>
+            <li><a href="#depoimentos" class="hover:text-violet-400 duration-150">Depoimentos</a></li>
+            <li><a href="#precos" class="hover:text-violet-400 duration-150">Preços</a></li>
+          </ul>
+        </div>
+        <div class="flex items-center space-x-3">
+          <a href="#" class="px-4 py-1 text-sm rounded hover:text-violet-400 transition">Entrar</a>
+          <a href="#cta" class="bg-gradient-to-r from-violet-500 to-blue-500 px-4 py-2 rounded-lg font-semibold text-white shadow-lg hover:from-violet-600 hover:to-blue-600 transition">Começar com a Beeflow</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="pt-24" id="top">
+      <!-- =======================
+        Hero
+      ======================== -->
+      <!-- Hero -->
+      <section class="relative z-10 min-h-[80vh] flex items-center justify-center bg-neutral-950">
+        <div class="absolute inset-0 z-0">
+          <!-- Gradient overlay inspirado na Infloww -->
+          <div class="w-full h-full bg-gradient-to-br from-violet-900/70 via-blue-900/60 to-neutral-950"></div>
+          <div class="absolute right-0 top-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-gradient-to-tr from-fuchsia-700/40 via-indigo-700/30 to-transparent blur-3xl opacity-60 pointer-events-none"></div>
+        </div>
+        <div class="container mx-auto flex flex-col md:flex-row items-center relative z-10 px-4 md:px-0">
+          <!-- Coluna esquerda: texto -->
+          <div class="md:w-1/2 space-y-8">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-white leading-tight">
+              Crescimento para agências e criadoras, <br class="hidden md:block">sem perder o controle da operação.
+            </h1>
+            <p class="mt-4 text-lg text-neutral-200 max-w-xl">
+              A Beeflow centraliza suas criadoras, equipes, conversas e números de vendas em um único painel, para você escalar o faturamento em plataformas de assinatura com previsibilidade.
+            </p>
+            <ul class="space-y-2 mt-6 text-base text-neutral-300">
+              <li class="flex items-center space-x-2">
+                <svg class="w-5 h-5 text-violet-400" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 6.293a1 1 0 00-1.414 0L9 12.586 6.707 10.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"/></svg>
+                <span>Centralize todos os chats e contas em um só lugar.</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <svg class="w-5 h-5 text-violet-400" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 6.293a1 1 0 00-1.414 0L9 12.586 6.707 10.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"/></svg>
+                <span>Separe acessos entre criadoras, gestores e equipe.</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <svg class="w-5 h-5 text-violet-400" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 6.293a1 1 0 00-1.414 0L9 12.586 6.707 10.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"/></svg>
+                <span>Acompanhe vendas e resultados em tempo real.</span>
+              </li>
+            </ul>
+            <div class="flex flex-col sm:flex-row gap-4 mt-8">
+              <a href="#cta" class="bg-gradient-to-r from-violet-500 to-blue-500 px-6 py-3 rounded-lg font-semibold text-white shadow-lg hover:from-violet-600 hover:to-blue-600 transition text-center">Começar com a Beeflow</a>
+              <a href="#demo" class="border border-violet-500 text-violet-400 px-6 py-3 rounded-lg font-semibold hover:bg-violet-900/60 transition text-center">Ver demo da Beeflow</a>
+            </div>
+            <p class="text-xs text-neutral-400 mt-4 flex items-center gap-2">
+              <span>Feita para agências e criadoras</span>
+              <span class="text-neutral-600">•</span>
+              <span>Interface intuitiva em português</span>
+            </p>
+          </div>
+          <!-- Coluna direita: mockup -->
+          <div class="md:w-1/2 flex justify-center mt-12 md:mt-0">
+            <!-- Mockup Dashboard -->
+            <div class="bg-neutral-900/95 rounded-3xl p-6 shadow-2xl min-w-[320px] max-w-[360px] w-full">
+              <div class="text-lg font-semibold text-white mb-3">Beeflow Desk</div>
+              <div class="flex">
+                <!-- Menu lateral -->
+                <div class="w-24 flex flex-col space-y-2 pr-2 border-r border-neutral-800">
+                  <span class="flex items-center gap-2 text-violet-400 font-bold">
+                    <svg width="16" height="16" fill="none" class="inline-block"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="2"/></svg>
+                    Dashboard
+                  </span>
+                  <span class="text-neutral-400">Criadoras</span>
+                  <span class="text-neutral-400">Equipe</span>
+                  <span class="text-neutral-400">Relatórios</span>
+                </div>
+                <!-- Conteúdo principal mockado -->
+                <div class="flex-1 pl-4">
+                  <div class="flex justify-between items-center mb-2">
+                    <div class="text-xs text-neutral-400">Sessões ativas</div>
+                    <div class="text-xs bg-violet-800/60 text-white rounded px-2 py-1">5</div>
+                  </div>
+                  <ul class="space-y-1 mb-3">
+                    <li class="flex items-center gap-2">
+                      <span class="w-2 h-2 bg-green-400 rounded-full"></span>
+                      Creator A
+                    </li>
+                    <li class="flex items-center gap-2">
+                      <span class="w-2 h-2 bg-green-400 rounded-full"></span>
+                      Creator B
+                    </li>
+                    <li class="flex items-center gap-2">
+                      <span class="w-2 h-2 bg-yellow-400 rounded-full"></span>
+                      Creator C
+                    </li>
+                  </ul>
+                  <div class="grid grid-cols-3 gap-2 mt-4">
+                    <div class="bg-violet-950 p-2 rounded-xl text-center">
+                      <div class="text-xs text-neutral-400">Vendas</div>
+                      <div class="font-bold text-violet-400 text-lg">R$2.500</div>
+                    </div>
+                    <div class="bg-blue-950 p-2 rounded-xl text-center">
+                      <div class="text-xs text-neutral-400">Faturamento</div>
+                      <div class="font-bold text-blue-400 text-lg">R$7.800</div>
+                    </div>
+                    <div class="bg-fuchsia-950 p-2 rounded-xl text-center">
+                      <div class="text-xs text-neutral-400">Média/criadora</div>
+                      <div class="font-bold text-fuchsia-400 text-lg">R$1.300</div>
+                    </div>
+                  </div>
+                  <!-- Fim do mockup -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================
+        Por que escolher a Beeflow?
+      ======================== -->
+      <!-- Por que escolher -->
+      <section id="plataforma" class="relative container mx-auto py-24 px-4 md:px-0">
+        <h2 class="text-3xl md:text-4xl font-bold mb-3 text-center">Por que escolher a Beeflow?</h2>
+        <p class="text-neutral-400 text-center mx-auto max-w-2xl mb-10">Mais do que um painel bonito, é a base da sua operação em plataformas de assinatura.</p>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-neutral-900/90 border border-neutral-800 rounded-2xl p-6 flex flex-col items-start hover:shadow-xl transition">
+            <div class="rounded-full bg-violet-800/20 p-3 mb-4">
+              <svg class="w-6 h-6 text-violet-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 12l2 2 4-4"/></svg>
+            </div>
+            <h3 class="font-bold text-lg mb-2">Feita para agências e criadoras</h3>
+            <p class="text-neutral-400 text-sm">A Beeflow nasceu dentro de operações reais de conteúdo e foi criada especificamente para quem vive de assinaturas.</p>
+          </div>
+          <div class="bg-neutral-900/90 border border-neutral-800 rounded-2xl p-6 flex flex-col items-start hover:shadow-xl transition">
+            <div class="rounded-full bg-blue-800/20 p-3 mb-4">
+              <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3 class="font-bold text-lg mb-2">Você segue no controle da operação</h3>
+            <p class="text-neutral-400 text-sm">A Beeflow não é agência. Você mantém as contas, as criadoras e a estratégia — nós cuidamos da organização e do painel.</p>
+          </div>
+          <div class="bg-neutral-900/90 border border-neutral-800 rounded-2xl p-6 flex flex-col items-start hover:shadow-xl transition">
+            <div class="rounded-full bg-fuchsia-800/20 p-3 mb-4">
+              <svg class="w-6 h-6 text-fuchsia-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 7a4 4 0 01-8 0"/><path d="M12 3v1"/></svg>
+            </div>
+            <h3 class="font-bold text-lg mb-2">Organização por papéis e times</h3>
+            <p class="text-neutral-400 text-sm">Defina acessos diferentes para criadoras, gestores, líderes e chatters e evite bagunça entre múltiplas contas.</p>
+          </div>
+          <div class="bg-neutral-900/90 border border-neutral-800 rounded-2xl p-6 flex flex-col items-start hover:shadow-xl transition">
+            <div class="rounded-full bg-green-800/20 p-3 mb-4">
+              <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
+            </div>
+            <h3 class="font-bold text-lg mb-2">Estabilidade para grandes volumes</h3>
+            <p class="text-neutral-400 text-sm">Estrutura pensada para lidar com vários chats, campanhas e usuários simultâneos.</p>
+          </div>
+          <div class="bg-neutral-900/90 border border-neutral-800 rounded-2xl p-6 flex flex-col items-start hover:shadow-xl transition">
+            <div class="rounded-full bg-amber-800/20 p-3 mb-4">
+              <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 16v-4m0-4h.01"/><circle cx="12" cy="12" r="10"/></svg>
+            </div>
+            <h3 class="font-bold text-lg mb-2">Segurança e privacidade</h3>
+            <p class="text-neutral-400 text-sm">Controle de acesso e boas práticas para proteger as informações de criadoras, equipe e assinantes.</p>
+          </div>
+          <div class="bg-neutral-900/90 border border-neutral-800 rounded-2xl p-6 flex flex-col items-start hover:shadow-xl transition">
+            <div class="rounded-full bg-cyan-800/20 p-3 mb-4">
+              <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 7a4 4 0 01-8 0"/><path d="M12 3v1"/><path d="M12 21v-1"/></svg>
+            </div>
+            <h3 class="font-bold text-lg mb-2">Suporte em português</h3>
+            <p class="text-neutral-400 text-sm">Onboarding guiado e suporte próximo para ajudar sua operação a rodar na Beeflow.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================
+        Chats em um só lugar
+      ======================== -->
+      <!-- Equipes -->
+      <section id="equipes" class="bg-gradient-to-tr from-neutral-950 via-violet-950/60 to-neutral-950 py-24">
+        <div class="container mx-auto px-4 md:px-0 flex flex-col md:flex-row items-center gap-12">
+          <div class="md:w-1/2 mb-8 md:mb-0">
+            <h2 class="text-3xl font-bold mb-4">Todos os chats das suas contas, em uma única tela.</h2>
+            <p class="text-neutral-400 mb-6">
+              Pare de abrir aba por aba. Sua equipe atende múltiplas criadoras a partir de um só painel, com contexto e velocidade.
+            </p>
+            <ul class="space-y-3 text-base text-neutral-300">
+              <li class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-violet-400" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 6.293a1 1 0 00-1.414 0L9 12.586 6.707 10.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"/></svg>
+                Sessões ativas organizadas por criadora e por atendente.
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-violet-400" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 6.293a1 1 0 00-1.414 0L9 12.586 6.707 10.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"/></svg>
+                Indicadores de status (online, em atendimento, pausado).
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-violet-400" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 6.293a1 1 0 00-1.414 0L9 12.586 6.707 10.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"/></svg>
+                Troca rápida entre chats sem perder o histórico.
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-violet-400" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 6.293a1 1 0 00-1.414 0L9 12.586 6.707 10.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"/></svg>
+                Ideal para times que atendem várias contas ao mesmo tempo.
+              </li>
+            </ul>
+          </div>
+          <div class="md:w-1/2 flex justify-center">
+            <!-- Lista de conversas mockada -->
+            <div class="bg-neutral-900 rounded-3xl p-6 w-full max-w-xs shadow-xl">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="w-2 h-2 rounded-full bg-green-400"></span>
+                <span class="text-xs text-neutral-400 font-semibold">Operacional</span>
+              </div>
+              <div class="divide-y divide-neutral-800">
+                <div class="py-3 flex items-center gap-3">
+                  <span class="w-3 h-3 bg-violet-400 rounded-full"></span>
+                  <span class="font-semibold">Creator A</span>
+                  <span class="ml-auto bg-neutral-800 px-2 py-1 rounded text-xs text-green-400">Sessão ativa</span>
+                </div>
+                <div class="py-3 flex items-center gap-3">
+                  <span class="w-3 h-3 bg-blue-400 rounded-full"></span>
+                  <span class="font-semibold">Creator B</span>
+                  <span class="ml-auto bg-neutral-800 px-2 py-1 rounded text-xs text-green-400">Sessão ativa</span>
+                </div>
+                <div class="py-3 flex items-center gap-3">
+                  <span class="w-3 h-3 bg-fuchsia-400 rounded-full"></span>
+                  <span class="font-semibold">Creator C</span>
+                  <span class="ml-auto bg-neutral-800 px-2 py-1 rounded text-xs text-yellow-400">Sessão ativa</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================
+        CRM & Dados em tempo real
+      ======================== -->
+      <!-- CRM & Dados -->
+      <section id="crm-dados" class="container mx-auto py-24 px-4 md:px-0">
+        <h2 class="text-3xl font-bold mb-3 text-center">CRM e dados em tempo real para decisões melhores.</h2>
+        <p class="text-neutral-400 text-center mx-auto max-w-2xl mb-12">
+          Saiba exatamente quais criadoras, campanhas e colaboradores estão puxando o seu resultado.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 flex flex-col gap-2 items-start">
+            <div class="rounded-full bg-violet-900/20 p-2 mb-2">
+              <svg class="w-6 h-6 text-violet-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+            <h3 class="font-bold">Dashboard de vendas</h3>
+            <p class="text-neutral-400 text-sm">Visualize total de vendas, faturamento consolidado e evolução diária das suas criadoras.</p>
+          </div>
+          <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 flex flex-col gap-2 items-start">
+            <div class="rounded-full bg-blue-900/20 p-2 mb-2">
+              <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6v6H9z"/></svg>
+            </div>
+            <h3 class="font-bold">Relatórios por criadora</h3>
+            <p class="text-neutral-400 text-sm">Compare performance entre perfis, veja quais produtos mais vendem e quem está crescendo mais rápido.</p>
+          </div>
+          <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 flex flex-col gap-2 items-start">
+            <div class="rounded-full bg-fuchsia-900/20 p-2 mb-2">
+              <svg class="w-6 h-6 text-fuchsia-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 12h8"/><circle cx="12" cy="12" r="10"/></svg>
+            </div>
+            <h3 class="font-bold">Relatórios por colaborador</h3>
+            <p class="text-neutral-400 text-sm">Acompanhe quantas vendas e conversas cada membro da equipe gera e tome decisões baseadas em dados.</p>
+          </div>
+          <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 flex flex-col gap-2 items-start">
+            <div class="rounded-full bg-green-900/20 p-2 mb-2">
+              <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 7a4 4 0 01-8 0"/><path d="M12 3v1"/></svg>
+            </div>
+            <h3 class="font-bold">Visão de fãs e clientes (CRM)</h3>
+            <p class="text-neutral-400 text-sm">Entenda recorrência, tempo de permanência e engajamento dos seus assinantes.</p>
+          </div>
+        </div>
+        <!-- Mockup boxes de métricas -->
+        <div class="mt-12 flex justify-center">
+          <div class="flex gap-4">
+            <div class="bg-violet-900/80 rounded-2xl text-center p-5 w-36 shadow-lg">
+              <div class="text-sm text-neutral-300">Vendas totais</div>
+              <div class="text-2xl font-bold text-violet-300">R$12.800</div>
+            </div>
+            <div class="bg-blue-900/70 rounded-2xl text-center p-5 w-36 shadow-lg">
+              <div class="text-sm text-neutral-300">Faturamento</div>
+              <div class="text-2xl font-bold text-blue-300">R$39.200</div>
+            </div>
+            <div class="bg-fuchsia-900/70 rounded-2xl text-center p-5 w-36 shadow-lg">
+              <div class="text-sm text-neutral-300">Ticket médio</div>
+              <div class="text-2xl font-bold text-fuchsia-300">R$320</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================
+        Gestão de equipes
+      ======================== -->
+      <!-- Gestão de equipes -->
+      <section class="py-24 bg-gradient-to-tr from-neutral-950 via-blue-950/40 to-neutral-950">
+        <div class="container mx-auto px-4 md:px-0">
+          <h2 class="text-3xl font-bold mb-3">Sua equipe organizada, turno por turno.</h2>
+          <p class="text-neutral-400 mb-6">Cadastre colaboradores, defina papéis e acompanhe o desempenho por turno — tudo dentro da Beeflow.</p>
+          <ul class="space-y-3 text-base text-neutral-300 mb-8">
+            <li class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-violet-400" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 6.293a1 1 0 00-1.414 0L9 12.586 6.707 10.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"/></svg>
+              Visualize quem está online e qual criadora cada um atende.
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-violet-400" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 6.293a1 1 0 00-1.414 0L9 12.586 6.707 10.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"/></svg>
+              Controle turnos para garantir cobertura nos horários de pico.
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-violet-400" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 6.293a1 1 0 00-1.414 0L9 12.586 6.707 10.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"/></svg>
+              Veja resultados por colaborador, como vendas e média de faturamento.
+            </li>
+          </ul>
+          <div class="flex justify-center">
+            <!-- Mockup simples de time -->
+            <div class="bg-neutral-900 rounded-2xl p-6 w-full max-w-md shadow-xl">
+              <div class="grid grid-cols-2 gap-4">
+                <div class="bg-neutral-800 rounded-xl p-4 flex flex-col items-start">
+                  <span class="font-bold text-violet-400 mb-1">Colaborador 1</span>
+                  <span class="text-xs bg-fuchsia-800/60 text-white rounded px-2 py-0.5 mb-1">chatter</span>
+                  <div class="flex gap-1 mt-1">
+                    <span class="bg-violet-600/60 text-xs text-white px-2 py-0.5 rounded">Creator A</span>
+                    <span class="bg-blue-600/60 text-xs text-white px-2 py-0.5 rounded">Creator C</span>
+                  </div>
+                </div>
+                <div class="bg-neutral-800 rounded-xl p-4 flex flex-col items-start">
+                  <span class="font-bold text-blue-400 mb-1">Colaborador 2</span>
+                  <span class="text-xs bg-blue-800/60 text-white rounded px-2 py-0.5 mb-1">gestor</span>
+                  <div class="flex gap-1 mt-1">
+                    <span class="bg-violet-600/60 text-xs text-white px-2 py-0.5 rounded">Creator B</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex gap-4 mt-6">
+                <div class="flex-1 text-center">
+                  <span class="block text-sm text-neutral-400">Vendas</span>
+                  <span class="font-bold text-violet-400">R$1.900</span>
+                </div>
+                <div class="flex-1 text-center">
+                  <span class="block text-sm text-neutral-400">Faturamento</span>
+                  <span class="font-bold text-blue-400">R$3.400</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================
+        Para quem é a Beeflow
+      ======================== -->
+      <!-- Para quem é -->
+      <section id="para-quem-e" class="container mx-auto py-24 px-4 md:px-0">
+        <h2 class="text-3xl font-bold mb-6 text-center">Para quem a Beeflow foi criada.</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 flex flex-col items-center text-center">
+            <div class="rounded-full bg-violet-800/20 p-4 mb-3">
+              <svg class="w-7 h-7 text-violet-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+            </div>
+            <h3 class="font-bold text-lg mb-2">Agências de criadores</h3>
+            <p class="text-neutral-400 text-sm">Operações com múltiplas contas, criadoras e chatters que precisam de visão centralizada.</p>
+          </div>
+          <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 flex flex-col items-center text-center">
+            <div class="rounded-full bg-blue-800/20 p-4 mb-3">
+              <svg class="w-7 h-7 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 018 0v2"/></svg>
+            </div>
+            <h3 class="font-bold text-lg mb-2">Criadoras com equipe própria</h3>
+            <p class="text-neutral-400 text-sm">Criadoras que já possuem assistentes ou operadores e querem profissionalizar a gestão.</p>
+          </div>
+          <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 flex flex-col items-center text-center">
+            <div class="rounded-full bg-fuchsia-800/20 p-4 mb-3">
+              <svg class="w-7 h-7 text-fuchsia-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="4"/><path d="M8 10h8v4H8z"/></svg>
+            </div>
+            <h3 class="font-bold text-lg mb-2">Produtoras e estúdios</h3>
+            <p class="text-neutral-400 text-sm">Estruturas maiores que precisam de previsibilidade, relatórios e organização de times.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================
+        Depoimentos
+      ======================== -->
+      <!-- Depoimentos -->
+      <section id="depoimentos" class="bg-gradient-to-tr from-violet-950 via-blue-950/30 to-neutral-950 py-24">
+        <div class="container mx-auto px-4 md:px-0">
+          <h2 class="text-3xl font-bold mb-3 text-center">Agências que cresceram com a Beeflow.</h2>
+          <p class="text-neutral-400 mb-12 text-center">Alguns relatos de quem já profissionalizou a operação.</p>
+          <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 flex flex-col items-center text-center shadow-xl">
+              <span class="text-neutral-200 italic mb-4">“A Beeflow virou o painel principal da agência. Hoje conseguimos ver em minutos o que antes levava uma tarde inteira de planilhas.”</span>
+              <span class="mt-4 font-semibold text-violet-400">João M.</span>
+              <span class="text-xs text-neutral-500">Growth Creators</span>
+            </div>
+            <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 flex flex-col items-center text-center shadow-xl">
+              <span class="text-neutral-200 italic mb-4">“Organizar equipe, turnos e criadoras em um lugar só mudou completamente a forma como gerimos nossas contas.”</span>
+              <span class="mt-4 font-semibold text-blue-400">Mariana L.</span>
+              <span class="text-xs text-neutral-500">Prime Talent Studio</span>
+            </div>
+            <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 flex flex-col items-center text-center shadow-xl">
+              <span class="text-neutral-200 italic mb-4">“O CRM da Beeflow fez a gente enxergar quais perfis e colaboradores realmente puxam o faturamento.”</span>
+              <span class="mt-4 font-semibold text-fuchsia-400">Carlos R.</span>
+              <span class="text-xs text-neutral-500">Focus Agency</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================
+        Preços (NOVO MODELO)
+      ======================== -->
+      <!-- Preços -->
+      <section id="precos" class="container mx-auto py-24 px-4 md:px-0">
+        <h2 class="text-3xl font-bold mb-6 text-center">Planos pensados para a sua operação.</h2>
+        <p class="text-neutral-400 mb-12 text-center max-w-2xl mx-auto">
+          Seja uma criadora com equipe enxuta ou uma agência com dezenas de contas, a Beeflow tem um formato de plano pronto para o seu momento. Os valores são calculados por assento de modelo, para você crescer de forma previsível.
+        </p>
+        <div class="flex flex-col md:flex-row gap-10 md:gap-6 justify-center items-center">
+          <!-- Card Creator Team -->
+          <div class="relative bg-neutral-900 border border-violet-700 rounded-2xl p-10 flex flex-col items-center text-center shadow-xl w-full max-w-lg transition hover:-translate-y-1 hover:shadow-2xl">
+            <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-gradient-to-r from-violet-500 to-blue-500 text-white px-5 py-2 rounded-full font-bold shadow-lg">Creator Team</div>
+            <div class="mt-8"></div>
+            <h3 class="font-semibold text-xl mb-2">Ideal para criadoras com pequena equipe.</h3>
+            <div class="text-4xl font-extrabold text-violet-400 mt-4 mb-1">R$ 167/mês</div>
+            <div class="text-sm text-neutral-300 mb-5">por assento (modelo)</div>
+            <ul class="text-neutral-300 text-left space-y-3 mb-6 w-full max-w-xs mx-auto">
+              <li class="flex items-center gap-2"><span class="text-lg">•</span> 1 assento de modelo incluído</li>
+              <li class="flex items-center gap-2"><span class="text-lg">•</span> Colaboradores ilimitados para esse assento</li>
+              <li class="flex items-center gap-2"><span class="text-lg">•</span> Acesso completo ao dashboard e CRM</li>
+              <li class="flex items-center gap-2"><span class="text-lg">•</span> Gestão de chats e turnos da equipe</li>
+            </ul>
+            <div class="mb-6 text-neutral-400 font-medium">Cobrança mensal recorrente</div>
+            <a href="#" data-plan="creator-seat" class="bg-gradient-to-r from-violet-500 to-blue-500 px-6 py-4 rounded-xl font-bold text-white text-lg shadow-xl w-full hover:from-violet-600 hover:to-blue-600 transition">Ir para checkout</a>
+          </div>
+          <!-- Card Agency -->
+          <div class="relative bg-neutral-900 border border-blue-700 rounded-2xl p-10 flex flex-col items-center text-center shadow-xl w-full max-w-lg transition hover:-translate-y-1 hover:shadow-2xl">
+            <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-gradient-to-r from-violet-500 to-blue-500 text-white px-5 py-2 rounded-full font-bold shadow-lg">Agency</div>
+            <div class="mt-8"></div>
+            <h3 class="font-semibold text-xl mb-2">Feito para agências e produtoras.</h3>
+            <div class="text-4xl font-extrabold text-blue-400 mt-4 mb-1">R$ 500/mês</div>
+            <div class="text-sm text-neutral-300 mb-5">até 5 assentos (modelos)</div>
+            <ul class="text-neutral-300 text-left space-y-3 mb-6 w-full max-w-xs mx-auto">
+              <li class="flex items-center gap-2"><span class="text-lg">•</span> Até 5 assentos de modelo</li>
+              <li class="flex items-center gap-2"><span class="text-lg">•</span> Colaboradores ilimitados por conta</li>
+              <li class="flex items-center gap-2"><span class="text-lg">•</span> Relatórios avançados por criadora e colaborador</li>
+              <li class="flex items-center gap-2"><span class="text-lg">•</span> Prioridade no suporte e onboarding</li>
+            </ul>
+            <div class="mb-6 text-neutral-400 font-medium">Cobrança mensal recorrente</div>
+            <a href="#" data-plan="agency-5-seats" class="bg-gradient-to-r from-blue-500 to-violet-500 px-6 py-4 rounded-xl font-bold text-white text-lg shadow-xl w-full hover:from-blue-600 hover:to-violet-600 transition">Ir para checkout</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================
+        Download Beeflow Desk
+      ======================== -->
+      <!-- Download -->
+      <section id="download" class="py-24 bg-neutral-800/70">
+        <div class="container mx-auto px-4 md:px-0">
+          <h2 class="text-3xl font-bold mb-3 text-center">Baixe o Beeflow Desk</h2>
+          <p class="text-neutral-300 text-center mb-10">Escolha sua plataforma e finalize o pagamento para ter acesso ao app.</p>
+          <div class="flex flex-col md:flex-row gap-8 justify-center items-center mb-7">
+            <!-- Card Mac -->
+            <div class="flex-1 max-w-xs bg-neutral-900 border border-neutral-700 rounded-2xl p-8 flex flex-col items-center shadow-lg transition hover:shadow-2xl hover:scale-105">
+              <div class="w-16 h-16 mb-3 flex items-center justify-center rounded-xl bg-gradient-to-br from-neutral-100/10 via-violet-900/20 to-neutral-800">
+                <!-- Ícone Mac fictício -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-neutral-200" viewBox="0 0 24 24" fill="none"><path d="M18 18c-2 2-6 2-8 0-2-2-2-6 0-8 2-2 6-2 8 0 2 2 2 6 0 8zm-3-13c.552 0 1 .447 1 1s-.448 1-1 1c-.553 0-1-.447-1-1s.447-1 1-1z" fill="currentColor"/></svg>
+              </div>
+              <div class="font-semibold text-lg mb-2">Versão para Mac</div>
+              <div class="text-neutral-400 text-sm mb-6">Compatível com macOS Catalina ou superior.</div>
+              <a href="#" data-checkout="mac" class="bg-gradient-to-r from-violet-500 to-blue-500 px-5 py-3 rounded-xl font-bold text-white shadow-xl w-full text-center hover:from-violet-600 hover:to-blue-600 transition">Comprar e baixar para Mac</a>
+            </div>
+            <!-- Card Windows -->
+            <div class="flex-1 max-w-xs bg-neutral-900 border border-neutral-700 rounded-2xl p-8 flex flex-col items-center shadow-lg transition hover:shadow-2xl hover:scale-105">
+              <div class="w-16 h-16 mb-3 flex items-center justify-center rounded-xl bg-gradient-to-br from-neutral-100/10 via-blue-900/20 to-neutral-800">
+                <!-- Ícone Windows fictício -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-neutral-200" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" fill="currentColor"/><rect x="14" y="3" width="7" height="7" fill="currentColor"/><rect x="3" y="14" width="7" height="7" fill="currentColor"/><rect x="14" y="14" width="7" height="7" fill="currentColor"/></svg>
+              </div>
+              <div class="font-semibold text-lg mb-2">Versão para Windows</div>
+              <div class="text-neutral-400 text-sm mb-6">Compatível com Windows 10 ou superior.</div>
+              <a href="#" data-checkout="windows" class="bg-gradient-to-r from-blue-500 to-violet-500 px-5 py-3 rounded-xl font-bold text-white shadow-xl w-full text-center hover:from-blue-600 hover:to-violet-600 transition">Comprar e baixar para Windows</a>
+            </div>
+          </div>
+          <div class="text-neutral-400 text-sm text-center mt-7 max-w-xl mx-auto">
+            Após a confirmação do pagamento, o download do instalador é liberado automaticamente.
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================
+        CTA Final
+      ======================== -->
+      <!-- CTA -->
+      <section id="cta" class="py-20 bg-gradient-to-br from-violet-950 via-neutral-950 to-blue-950 flex items-center justify-center">
+        <div class="container mx-auto px-4 md:px-0">
+          <div class="max-w-2xl mx-auto bg-neutral-950/80 rounded-3xl p-10 flex flex-col items-center shadow-2xl border border-violet-900">
+            <h2 class="text-3xl font-bold mb-3 text-center">Pronto para tirar sua operação do improviso?</h2>
+            <p class="text-neutral-400 mb-6 text-center">Centralize criadoras, equipe, chats e números na Beeflow e foque em fazer sua receita crescer.</p>
+            <a href="#" class="bg-gradient-to-r from-violet-500 to-blue-500 px-8 py-4 rounded-xl font-extrabold text-xl text-white shadow-lg hover:from-violet-600 hover:to-blue-600 transition block mb-3">Assinar a Beeflow</a>
+            <p class="text-xs text-neutral-500 text-center">Sem cartão de crédito • Onboarding guiado • Suporte em português</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =======================
+      Footer
+    ======================== -->
+    <footer class="bg-neutral-950 border-t border-neutral-800 pt-14 pb-6">
+      <div class="container mx-auto px-4 md:px-0 flex flex-col md:flex-row justify-between items-center">
+        <div class="font-bold text-xl text-violet-400 mb-4 md:mb-0">Beeflow</div>
+        <ul class="flex items-center space-x-6 text-sm text-neutral-400 mb-4 md:mb-0">
+          <li><a href="#" class="hover:text-violet-400 transition">Termos de uso</a></li>
+          <li><a href="#" class="hover:text-violet-400 transition">Política de privacidade</a></li>
+          <li><a href="#contato" class="hover:text-violet-400 transition">Contato</a></li>
+        </ul>
+        <div class="text-neutral-700 text-xs mt-2 md:mt-0 text-center md:text-right">
+          © <span id="ano"></span> Beeflow. Todos os direitos reservados.
+        </div>
+      </div>
+      <script>
+        // Ano dinâmico
+        document.getElementById("ano").textContent = new Date().getFullYear();
+      </script>
+    </footer>
+  </body>
+</html>
